@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventory Tutorial</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #242933;
+      font-family: 'Montserrat', Arial, sans-serif;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: background-image 0.3s;
+    }
+    .container {
+      background: rgba(14, 14, 24, 0.74);
+      border-radius: 24px;
+      padding: 3vw 3vw 3vw 3vw;
+      width: 90vw;
+      max-width: 600px;
+      box-shadow: 0 8px 42px #000b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .key-img {
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 20px;
+      transition: width 0.2s, height 0.2s;
+    }
+    .main-text {
+      text-align: center;
+      font-size: 2.6rem;
+      margin-bottom: 28px;
+      line-height: 1.22;
+      font-weight: 700;
+    }
+    .main-text .key {
+      color: #F9A54F;
+      font-weight: bold;
+    }
+    .main-text .inventory {
+      color: #F9A54F;
+      font-weight: bold;
+    }
+    .description {
+      text-align: center;
+      color: #e0e0e0;
+      font-size: 1.48rem;
+      margin-top: 24px;
+      line-height: 1.37;
+    }
+    @media (max-width: 700px) {
+      .container {
+        max-width: 98vw;
+        padding: 8vw 2vw 4vw 2vw;
+      }
+      .key-img {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 24px;
+      }
+      .main-text {
+        font-size: 1.5rem;
+        margin-bottom: 14px;
+      }
+      .description {
+        font-size: 1.07rem;
+        margin-top: 12px;
+      }
+    }
+    @media (max-width: 400px) {
+      .container {
+        padding: 7vw 2vw;
+      }
+      .key-img {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 12px;
+      }
+      .main-text {
+        font-size: 1.04rem;
+      }
+      .description {
+        font-size: 0.98rem;
+      }
+    }
+    /* Removed .key fixed size for adaptivity */
+  </style>
+</head>
+<body>
+  <div class="container">
+  <img src="key.png" alt="1 key" class="key-img">
+    <div class="main-text">
+      Press the <span class="key">1 key</span> to open your <span class="inventory">inventory</span>
+    </div>
+    <div class="description">
+      There, you can see the items you’ve already collected.
+    </div>
+  </div>
+<script>
+  // Load background image after main content for faster perceived load
+  window.addEventListener('DOMContentLoaded', function() {
+    var img = new window.Image();
+    img.src = 'bg.png';
+    img.onload = function() {
+      document.body.style.backgroundImage = "url('bg.png')";
+      document.body.style.backgroundPosition = 'center center';
+      document.body.style.backgroundSize = 'cover';
+      document.body.style.backgroundRepeat = 'no-repeat';
+    };
+  });
+</script>
+</body>
+</html>
